@@ -1,23 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import UserProfile from "./components/UserProfile";
+import TaskManager from "./components/TaskManager";
 
 function App() {
+  const [showProfile, setShowProfile] = useState(true);
+  const [showTaskManager, setShowTaskManager] = useState(true);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div style={{ textAlign: "center", marginTop: "40px" }}>
+      <h1>Advanced React Lab - Mounting & Unmounting Demo</h1>
+
+      <div style={{ marginBottom: "20px" }}>
+        <button onClick={() => setShowProfile(!showProfile)}>
+          Toggle User Profile
+        </button>
+
+        <button
+          onClick={() => setShowTaskManager(!showTaskManager)}
+          style={{ marginLeft: "10px" }}
         >
-          Learn React
-        </a>
-      </header>
+          Toggle Task Manager
+        </button>
+      </div>
+
+      <div style={{ display: "flex", justifyContent: "center", gap: "40px" }}>
+        {showProfile && <UserProfile />}
+        {showTaskManager && <TaskManager />}
+      </div>
     </div>
   );
 }
